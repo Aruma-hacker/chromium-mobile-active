@@ -1,0 +1,86 @@
+--- a/ui/webui/resources/cr_components/managed_footnote/BUILD.gn
++++ b/ui/webui/resources/cr_components/managed_footnote/BUILD.gn
+@@ -4,8 +4,9 @@
+ 
+ import("//ui/webui/resources/tools/build_webui.gni")
+ import("//ui/webui/webui_features.gni")
++import("//extensions/buildflags/buildflags.gni")
+ 
+-assert((!is_android && !is_ios) || is_desktop_android)
++assert((!is_android && !is_ios) || is_desktop_android || (is_android && enable_extensions_core))
+ 
+ build_webui("build") {
+   grd_prefix = "cr_components_managed_footnote"
+--- a/ui/webui/resources/cr_components/cr_shortcut_input/BUILD.gn
++++ b/ui/webui/resources/cr_components/cr_shortcut_input/BUILD.gn
+@@ -4,8 +4,9 @@
+ 
+ import("//ui/webui/resources/tools/build_webui.gni")
+ import("//ui/webui/webui_features.gni")
++import("//extensions/buildflags/buildflags.gni")
+ 
+-assert((!is_android && !is_ios) || is_desktop_android)
++assert((!is_android && !is_ios) || is_desktop_android || (is_android && enable_extensions_core))
+ 
+ build_webui("build") {
+   grd_prefix = "cr_components_cr_shortcut_input"
+--- a/ui/webui/resources/cr_elements/BUILD.gn
++++ b/ui/webui/resources/cr_elements/BUILD.gn
+@@ -4,6 +4,7 @@
+ 
+ import("//ui/webui/resources/tools/build_webui.gni")
+ import("//ui/webui/webui_features.gni")
++import("//extensions/buildflags/buildflags.gni")
+ 
+ build_webui("build") {
+   grd_prefix = "webui_cr_elements"
+@@ -167,7 +168,7 @@
+     ]
+   }
+ 
+-  if ((!is_android && !is_ios) || is_desktop_android) {
++  if ((!is_android && !is_ios) || is_desktop_android || (is_android && enable_extensions_core)) {
+     ts_files += [
+       "find_shortcut_manager.ts",
+       "find_shortcut_mixin_lit.ts",
+@@ -223,7 +224,7 @@
+     "../js:build_ts",
+     "//third_party/lit/v3_0:build_ts",
+   ]
+-  if ((!is_android && !is_ios) || is_desktop_android) {
++  if ((!is_android && !is_ios) || is_desktop_android || (is_android && enable_extensions_core)) {
+     ts_deps += [ "//third_party/polymer/v3_0:library" ]
+   }
+ 
+--- a/ui/webui/resources/BUILD.gn
++++ b/ui/webui/resources/BUILD.gn
+@@ -7,6 +7,7 @@
+ import("//tools/grit/grit_rule.gni")
+ import("//ui/webui/resources/tools/generate_grd.gni")
+ import("//ui/webui/webui_features.gni")
++import("//extensions/buildflags/buildflags.gni")
+ 
+ if (use_blink) {
+   import("//chrome/common/features.gni")
+@@ -50,6 +51,21 @@
+     "$target_gen_dir/js/resources.grdp",
+     "$target_gen_dir/mojo/resources.grdp",
+   ]
++
++  # Mobile extension management needs these shared WebUI resources, while
++  # the normal phone NTP, history and bookmarks remain native Android UI.
++  if (is_android && enable_extensions_core && !is_desktop_android) {
++    public_deps += [
++      "cr_components/cr_shortcut_input:build_grdp",
++      "cr_components/managed_footnote:build_grdp",
++      "//third_party/polymer/v3_0:build_grdp",
++    ]
++    grdp_files += [
++      "$target_gen_dir/cr_components/cr_shortcut_input/resources.grdp",
++      "$target_gen_dir/cr_components/managed_footnote/resources.grdp",
++      "$root_gen_dir/third_party/polymer/v3_0/polymer_3_0_resources.grdp",
++    ]
++  }
+ 
+   if ((!is_android && !is_ios) || is_desktop_android) {
+     public_deps += [
