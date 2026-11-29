@@ -1,0 +1,16 @@
+# Experimental mobile Android build. Not compiled or validated yet.
+target_os = "android"
+target_cpu = "arm64"
+is_debug = false
+is_component_build = false
+symbol_level = 0
+blink_symbol_level = 0
+v8_symbol_level = 0
+use_remoteexec = false
+android_static_analysis = "off"
+
+# Keep the normal mobile configuration; experimentally include the extension
+# implementation normally enabled for desktop Android. This may require source
+# changes and does not establish extension compatibility or Chrome UI parity.
+enable_desktop_android_extensions = true
+
