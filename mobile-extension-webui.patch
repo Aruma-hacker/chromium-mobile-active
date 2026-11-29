@@ -52,6 +52,20 @@
      ts_deps += [ "//third_party/polymer/v3_0:library" ]
    }
  
+--- a/third_party/polymer/v3_0/BUILD.gn
++++ b/third_party/polymer/v3_0/BUILD.gn
+@@ -8,8 +8,9 @@
+ import("//ui/webui/resources/tools/generate_grd.gni")
+ import("//ui/webui/resources/tools/minify_js.gni")
+ import("//ui/webui/webui_features.gni")
+-
+-assert((!is_android && !is_ios) || enable_webui_ntp)
++import("//extensions/buildflags/buildflags.gni")
++
++assert((!is_android && !is_ios) || enable_webui_ntp || (is_android && enable_extensions_core))
+ 
+ js_files = [
+   "iron-a11y-keys-behavior/iron-a11y-keys-behavior.js",
 --- a/ui/webui/resources/BUILD.gn
 +++ b/ui/webui/resources/BUILD.gn
 @@ -7,6 +7,7 @@

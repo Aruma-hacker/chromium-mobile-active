@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/build-experiment.yml', 'args.gn', 'build-experiment.sh']
+    paths: ['.github/workflows/build-experiment.yml', 'build-experiment.sh']
 permissions:
   contents: read
 concurrency:
@@ -32,4 +32,5 @@ jobs:
           if-no-files-found: warn
           path: |
             build-experiment.log
+            build-provenance.txt
             ~/chromium-mobile-experiment/checkout/src/out/MobileExtensionsExperiment/apks/*.apk
