@@ -29,7 +29,7 @@ gclient runhooks
 mkdir -p out/MobileExtensionsExperiment
 cp "$config_dir/args.gn" out/MobileExtensionsExperiment/args.gn
 gn gen out/MobileExtensionsExperiment
-autoninja -C out/MobileExtensionsExperiment chrome_public_apk
+autoninja -C out/MobileExtensionsExperiment chrome_public_apk -j4
 printf '\nCompile completed. Experimental output:\n'
 find out/MobileExtensionsExperiment/apks -maxdepth 1 -name '*.apk' -print
 printf 'Not installed or verified on Galaxy; extension and UI checks remain.\n'
