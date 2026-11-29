@@ -28,7 +28,12 @@ cd src
 gclient runhooks
 mkdir -p out/MobileExtensionsExperiment
 cp "$config_dir/args.gn" out/MobileExtensionsExperiment/args.gn
-gn gen out/MobileExtensionsExperiment
+# Only generate the APK dependency graph. The default all-target graph also
+# evaluates desktop extension browser tests requiring the desktop WebUI NTP.
+# Do not enable that NTP: the phone's native new-tab UI must stay in place.
+gn gen out/MobileExtensionsExperiment \
+  --root-target=//chrome/android:chrome_public_apk \
+  --root-pattern=//chrome/android:chrome_public_apk
 autoninja -C out/MobileExtensionsExperiment chrome_public_apk -j4
 printf '\nCompile completed. Experimental output:\n'
 find out/MobileExtensionsExperiment/apks -maxdepth 1 -name '*.apk' -print
