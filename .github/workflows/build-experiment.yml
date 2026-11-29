@@ -1,0 +1,35 @@
+name: Build experimental mobile Chromium
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/build-experiment.yml']
+permissions:
+  contents: read
+concurrency:
+  group: free-chromium-build
+  cancel-in-progress: false
+jobs:
+  build:
+    # Standard public-repository runner only. No paid larger runner.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reclaim unused hosted-runner toolchains
+        run: bash reclaim-runner-space.sh
+      - name: Build pinned Chromium with experimental mobile extensions
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash build-experiment.sh 2>&1 | tee "$GITHUB_WORKSPACE/build-experiment.log"
+      - name: Collect experimental APK and build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-chromium-experiment
+          retention-days: 3
+          if-no-files-found: warn
+          path: |
+            build-experiment.log
+            ~/chromium-mobile-experiment/checkout/src/out/MobileExtensionsExperiment/apks/*.apk
