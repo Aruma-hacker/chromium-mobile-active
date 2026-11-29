@@ -15,4 +15,3 @@ for toolchain in /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.g
   fi
 done
 df -h /
-
