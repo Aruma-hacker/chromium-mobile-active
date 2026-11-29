@@ -24,6 +24,8 @@ gclient config --unmanaged https://chromium.googlesource.com/chromium/src.git
 printf '\ntarget_os = ["android"]\n' >> .gclient
 gclient sync --nohooks --no-history --revision "src@refs/tags/$version"
 cd src
+git apply --check "$config_dir/mobile-extension-webui.patch"
+git apply "$config_dir/mobile-extension-webui.patch"
 ./build/install-build-deps.sh --no-prompt
 gclient runhooks
 mkdir -p out/MobileExtensionsExperiment
