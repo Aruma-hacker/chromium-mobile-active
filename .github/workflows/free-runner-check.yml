@@ -11,8 +11,11 @@ permissions:
 jobs:
   capacity:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
+      - uses: actions/checkout@v4
+      - name: Reclaim unused hosted-runner toolchains
+        run: bash reclaim-runner-space.sh
       - name: Report available resources
         shell: bash
         run: |
