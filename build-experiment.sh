@@ -33,4 +33,3 @@ autoninja -C out/MobileExtensionsExperiment chrome_public_apk -j4
 printf '\nCompile completed. Experimental output:\n'
 find out/MobileExtensionsExperiment/apks -maxdepth 1 -name '*.apk' -print
 printf 'Not installed or verified on Galaxy; extension and UI checks remain.\n'
-
